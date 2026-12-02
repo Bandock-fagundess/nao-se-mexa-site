@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0806" />
+    <title>NÃO SE MEXA! — Beta grátis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      :root {
+        --x-ink: #0b0806;
+        --x-wood-1: #2b1a0f;
+        --x-wood-2: #1e120a;
+        --x-wood-3: #3a2414;
+        --x-amber: #f0a640;
+        --x-amber-soft: rgba(240, 166, 64, 0.22);
+        --x-blood: #8e1416;
+        --x-blood-hi: #c9282c;
+        --x-bone: #ece2cc;
+        --x-bone-2: #c4b79c;
+        --x-paper: #e6d4a8;
+        --x-paper-ink: #2b1b0e;
+        --x-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif", "Times New Roman", serif;
+        --x-hand: "Segoe Print", "Bradley Hand", "Bradley Hand ITC", "Comic Sans MS", cursive;
+        --x-carved: Impact, Haettenschweiler, "Arial Narrow Bold", "sans-serif-condensed", "Arial Black", sans-serif;
+        --x-mono: "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
+        --x-wood: repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 9px, rgba(255, 210, 160, 0.03) 9px 11px, transparent 11px 23px),
+          repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 47px),
+          linear-gradient(180deg, var(--x-wood-3), var(--x-wood-1) 40%, var(--x-wood-2));
+      }
+      html { background: var(--x-ink); }
+      body.x-body {
+        background:
+          radial-gradient(1200px 600px at 50% -10%, rgba(240, 166, 64, 0.08), transparent 60%),
+          repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 140px),
+          repeating-linear-gradient(91deg, rgba(255, 200, 150, 0.015) 0 1px, transparent 1px 13px),
+          linear-gradient(180deg, #120b07, var(--x-ink) 30%, #0d0806);
+        color: var(--x-bone);
+        font: 17px/1.65 var(--x-serif);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .x-body ::selection { background: var(--x-blood); color: #fff; }
+
+      /* grain + vignette */
+      .x-grain, .x-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+      .x-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%); }
+      .x-grain {
+        inset: -50%;
+        opacity: 0.09;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        animation: x-grain 0.9s steps(4) infinite;
+      }
+      @keyframes x-grain {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(-3%, 2%); }
+        50% { transform: translate(2%, -3%); }
+        75% { transform: translate(-1%, -2%); }
+        100% { transform: translate(3%, 1%); }
+      }
+
+      /* sticky bar */
+      .x-bar {
+        position: sticky; top: 0; z-index: 60;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 8px max(var(--gutter), env(safe-area-inset-left)) 8px;
+        background: rgba(11, 8, 6, 0.88);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(201, 40, 44, 0.35);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      }
+      .x-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--x-bone); min-height: var(--tap); }
+      .x-logo .x-eye { width: 40px; }
+      .x-logo b { font: 400 22px/1 var(--x-carved); letter-spacing: 0.04em; text-shadow: 0 0 10px rgba(201, 40, 44, 0.6), 1px 1px 0 #000; }
+      .x-bar__actions { display: flex; gap: 8px; align-items: center; }
+
+      /* buttons */
+      .x-btn {
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        min-height: var(--tap); padding: 10px 18px; border-radius: 10px;
+        font: 400 16px/1.1 var(--x-carved); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; text-align: center;
+        cursor: pointer; border: 1.5px solid transparent;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick);
+      }
+      .x-btn small { font: 400 12px/1.3 var(--x-serif); letter-spacing: 0; text-transform: none; opacity: 0.92; }
+      .x-btn:active { transform: translateY(1px) scale(0.99); }
+      .x-btn--blood {
+        background: linear-gradient(180deg, var(--x-blood-hi), var(--x-blood));
+        color: #fff6ea; border-color: #e0453f;
+        box-shadow: 0 0 0 1px #000, 0 0 22px rgba(201, 40, 44, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        animation: x-pulse 2.8s ease-in-out infinite;
+      }
+      .x-btn--blood:hover { box-shadow: 0 0 0 1px #000, 0 0 34px rgba(230, 50, 50, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+      @keyframes x-pulse {
+        0%, 100% { box-shadow: 0 0 0 1px #000, 0 0 16px rgba(201, 40, 44, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        50% { box-shadow: 0 0 0 1px #000, 0 0 32px rgba(230, 50, 50, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+      }
+      .x-btn--ghost { background: rgba(0, 0, 0, 0.45); color: var(--x-amber); border-color: var(--x-amber); }
+      .x-btn--ghost:hover { background: rgba(240, 166, 64, 0.12); box-shadow: 0 0 18px var(--x-amber-soft); }
+      .x-btn--sm { padding: 8px 14px; font-size: 15px; }
+      .x-btn--big { font-size: 21px; padding: 16px 26px; min-height: 64px; }
+      .x-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; justify-content: center; margin-top: 26px; }
+      .x-cta .x-btn { flex: 1 1 240px; max-width: 360px; }
+
+      /* eye */
+      .x-eye { display: block; overflow: visible; }
+      .x-eye__lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: x-blink 7s infinite; }
+      .x-eye--slow .x-eye__lid { animation-duration: 9.5s; animation-delay: 1.3s; }
+      @keyframes x-blink {
+        0%, 90%, 100% { transform: scaleY(0); }
+        93%, 94% { transform: scaleY(1); }
+        97% { transform: scaleY(0); }
+      }
+      .x-eye__look { transition: transform 0.35s var(--ease-out); }
+
+      /* layout */
+      .x-sec { padding-top: 64px; scroll-margin-top: 70px; }
+      .x-head { text-align: center; max-width: 720px; margin: 0 auto 26px; }
+      .x-kicker { font: 400 13px/1.4 var(--x-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--x-amber); margin-bottom: 8px; }
+      .x-h2 {
+        font: 400 clamp(32px, 8vw, 52px)/1.02 var(--x-carved); letter-spacing: 0.03em; color: var(--x-bone); text-transform: uppercase;
+        text-shadow: 2px 2px 0 #000, 0 0 22px rgba(201, 40, 44, 0.35);
+      }
+      .x-lead { color: var(--x-bone-2); margin-top: 12px; }
+      .x-prose { max-width: 680px; margin: 0 auto; }
+      .x-prose p + p { margin-top: 14px; }
+      .x-fine { font-size: 13px; color: var(--x-bone-2); text-align: center; margin-top: 10px; }
+
+      /* hero */
+      .x-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-l); min-height: min(90vh, 760px); display: grid; align-items: end; border: 1px solid rgba(240, 166, 64, 0.15); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(0.85) contrast(1.05); }
+      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 5, 3, 0.35) 0%, rgba(8, 5, 3, 0.55) 45%, rgba(8, 5, 3, 0.96) 100%), radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(0, 0, 0, 0.6)); }
+      .x-hero__eye { position: absolute; top: 22px; right: 22px; width: clamp(90px, 18vw, 170px); filter: drop-shadow(0 0 18px rgba(201, 40, 44, 0.5)); }
+      .x-hero__copy { padding: 34px 20px 30px; text-align: center; }
+      .x-tag { display: inline-block; font: 400 13px/1 var(--x-mono); letter-spacing: 0.18em; color: #ffd9a0; border: 1px solid rgba(240, 166, 64, 0.6); background: rgba(0, 0, 0, 0.55); padding: 8px 12px; border-radius: var(--r-pill); }
+      .x-title {
+        margin: 18px 0 12px;
+        font: 400 clamp(56px, 16vw, 150px)/0.9 var(--x-carved); letter-spacing: 0.02em; text-transform: uppercase;
+        color: #efe3c8;
+        text-shadow: -1px -1px 0 #6b5a40, 1px 1px 0 #2a1a0f, 3px 3px 0 #000, 0 0 16px rgba(201, 40, 44, 0.8), 0 0 40px rgba(201, 40, 44, 0.45);
+        transform: rotate(-1.5deg);
+      }
+      .x-tagline { font-size: clamp(18px, 4.4vw, 24px); color: var(--x-bone); max-width: 640px; margin: 0 auto; text-shadow: 0 2px 6px #000; }
+      .x-tagline em { color: var(--x-amber); font-style: normal; }
+
+      /* paper */
+      .x-paper {
+        position: relative; color: var(--x-paper-ink); font: 19px/1.55 var(--x-hand);
+        background:
+          radial-gradient(circle at 18% 22%, rgba(120, 70, 20, 0.18), transparent 22%),
+          radial-gradient(circle at 82% 78%, rgba(110, 60, 10, 0.2), transparent 26%),
+          radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(90, 50, 10, 0.35)),
+          repeating-linear-gradient(0deg, transparent 0 31px, rgba(60, 40, 20, 0.08) 31px 32px),
+          var(--x-paper);
+        padding: 46px 26px 30px; border-radius: 3px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(90, 50, 10, 0.25);
+      }
+      .x-nail { position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d2cbbf, #5a524a 55%, #1b1815); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.6); }
+      .x-note { max-width: 780px; margin: 0 auto; transform: rotate(-0.8deg); }
+      .x-note h2 { font: 700 clamp(24px, 6vw, 32px)/1.2 var(--x-hand); margin: 0 0 14px; padding-right: 110px; }
+      .x-note p + p { margin-top: 12px; }
+      .x-stamp {
+        position: absolute; top: 26px; right: 14px; transform: rotate(11deg);
+        border: 3px double #9a1418; color: #9a1418; border-radius: 6px; padding: 6px 10px;
+        font: 400 18px/1 var(--x-carved); letter-spacing: 0.12em; text-align: center; opacity: 0.88;
+      }
+      .x-sign-off { text-align: right; margin-top: 16px; }
+
+      /* frames */
+      .x-frame { padding: 10px; background: var(--x-wood); border-radius: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 3px rgba(240, 166, 64, 0.08); }
+      .x-frame video { display: block; width: 100%; border-radius: 3px; background: #000; }
+      .x-169 { aspect-ratio: 16 / 9; }
+      .x-vid { position: relative; }
+      .x-poster { all: unset; position: absolute; inset: 0; cursor: pointer; display: grid; place-items: center; border-radius: 3px; overflow: hidden; background: #000; }
+      .x-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-poster span { position: relative; width: 68px; height: 68px; border-radius: 50%; background: rgba(142, 20, 22, 0.9); border: 2px solid #e0453f; box-shadow: 0 0 24px rgba(201, 40, 44, 0.7); display: grid; place-items: center; }
+      .x-poster span::after { content: ""; margin-left: 6px; border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent #fff6ea; }
+      .x-poster:focus-visible { outline: 2px solid var(--x-amber); outline-offset: 2px; }
+      .x-916 { aspect-ratio: 9 / 16; object-fit: contain; }
+
+      /* rules */
+      .x-play { display: grid; gap: 22px; align-items: start; }
+      @media (min-width: 820px) { .x-play { grid-template-columns: minmax(0, 1fr) 300px; } }
+      .x-rules { display: grid; gap: 14px; }
+      .x-rule { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 20px 20px 22px; background: var(--x-wood); border-radius: 8px; border: 1px solid #000; box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6), 0 10px 26px rgba(0, 0, 0, 0.5); }
+      .x-rule__num { font: 400 46px/1 var(--x-carved); color: #1a0f08; text-shadow: 1px 1px 0 rgba(240, 166, 64, 0.35), -1px -1px 0 rgba(0, 0, 0, 0.9); }
+      .x-rule h3 { font: 400 26px/1.1 var(--x-carved); letter-spacing: 0.04em; text-transform: uppercase; color: #e5c48f; text-shadow: -1px -1px 0 #000, 1px 1px 0 rgba(255, 220, 170, 0.12); margin-bottom: 6px; }
+      .x-rule p { color: var(--x-bone); }
+      .x-rule strong { color: var(--x-amber); }
+      .x-slips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px; }
+      .x-slip { position: relative; padding: 22px 16px 14px; font-size: 16px; line-height: 1.45; }
+      .x-slip .x-nail { width: 12px; height: 12px; margin-left: -6px; top: 7px; }
+      .x-slip:nth-child(odd) { transform: rotate(-1.4deg); }
+      .x-slip:nth-child(even) { transform: rotate(1.2deg); }
+      .x-vid-side figcaption { text-align: center; font: 15px/1.4 var(--x-hand); color: var(--x-bone-2); margin-top: 10px; }
+      .x-vid-side .x-frame { max-width: 300px; margin: 0 auto; }
+
+      /* photos */
+      .x-photo { margin: 0; padding: 10px 10px 12px; background: #e8dfc8; border-radius: 2px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7); position: relative; transition: transform 0.3s var(--ease-out); }
+      .x-photo::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d2cbbf, #5a524a 55%, #1b1815); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.6); z-index: 2; }
+      .x-photo button { all: unset; display: block; width: 100%; cursor: zoom-in; position: relative; }
+      .x-photo button:focus-visible { outline: 2px solid var(--x-amber); outline-offset: 3px; }
+      .x-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: sepia(0.25) contrast(1.05); }
+      .x-photo figcaption { font: 16px/1.3 var(--x-hand); color: var(--x-paper-ink); text-align: center; padding-top: 8px; }
+      .x-photo:hover { transform: rotate(0deg) scale(1.02) !important; }
+      .x-board { background: var(--x-wood); border-radius: var(--r-m); padding: 34px 18px 26px; box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7), 0 20px 50px rgba(0, 0, 0, 0.6); }
+      .x-gallery { display: grid; gap: 30px 22px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+      .x-gallery .x-photo:nth-child(3n + 1) { transform: rotate(-2deg); }
+      .x-gallery .x-photo:nth-child(3n + 2) { transform: rotate(1.5deg); }
+      .x-gallery .x-photo:nth-child(3n) { transform: rotate(-0.6deg); }
+
+      /* story */
+      .x-story { display: grid; gap: 28px; align-items: center; }
+      @media (min-width: 820px) { .x-story { grid-template-columns: 1fr 1fr; } }
+      .x-story__text { font-size: clamp(19px, 4.6vw, 23px); line-height: 1.55; font-style: italic; color: var(--x-bone); }
+      .x-story__text p + p { margin-top: 14px; }
+      .x-story__text .x-drop { color: var(--x-blood-hi); font-style: normal; font-weight: 700; }
+      .x-story__photos { display: grid; gap: 30px; padding-top: 8px; }
+      .x-story__photos .x-photo:first-child { transform: rotate(-2.2deg); }
+      .x-story__photos .x-photo:last-child { transform: rotate(1.8deg); width: 92%; justify-self: end; }
+      .x-caption { font: 18px/1.4 var(--x-hand); color: var(--x-amber); text-align: center; margin-top: 18px; }
+
+      /* eva */
+      .x-vids { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); max-width: 900px; margin: 26px auto 0; }
+      .x-vids figure { margin: 0; }
+      .x-vids .x-frame { max-width: 280px; margin: 0 auto; }
+      .x-vids figcaption { text-align: center; margin-top: 10px; font: 400 20px/1.2 var(--x-carved); letter-spacing: 0.06em; text-transform: uppercase; color: #e5c48f; }
+      .x-eva-shot { max-width: 820px; margin: 40px auto 0; }
+      .x-eva-shot .x-photo { transform: rotate(-0.8deg); }
+      .x-glow { color: var(--x-amber); font-weight: 700; }
+
+      /* files */
+      .x-files { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      .x-file { position: relative; padding: 20px; border-radius: var(--r-s); background: linear-gradient(180deg, rgba(40, 25, 15, 0.92), rgba(18, 11, 7, 0.96)); border: 1px solid rgba(240, 166, 64, 0.2); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 8px; }
+      .x-file__label { font: 400 12px/1.3 var(--x-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--x-amber); }
+      .x-file h3 { font: 400 24px/1.1 var(--x-carved); letter-spacing: 0.04em; text-transform: uppercase; color: var(--x-bone); }
+      .x-file p { color: var(--x-bone-2); font-size: 15px; }
+      .x-file .x-btn { margin-top: auto; align-self: flex-start; }
+      .x-file--main { border-color: rgba(201, 40, 44, 0.6); box-shadow: 0 0 26px rgba(201, 40, 44, 0.2), 0 10px 26px rgba(0, 0, 0, 0.5); }
+
+      /* roadmap */
+      .x-road { display: grid; gap: 30px; align-items: start; }
+      @media (min-width: 820px) { .x-road { grid-template-columns: 1fr 1fr; } }
+      .x-check { transform: rotate(1deg); }
+      .x-check h3 { font: 700 26px/1.2 var(--x-hand); margin-bottom: 10px; }
+      .x-check ul { list-style: none; margin: 0; padding: 0; }
+      .x-check li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 6px 0; font-size: 19px; }
+      .x-check li span:first-child { font-size: 22px; line-height: 1.3; }
+      .x-check li.is-done span:first-child { color: #1d6b2a; }
+      .x-check li.is-done em { color: #9a1418; font-style: normal; }
+      .x-sign {
+        display: inline-block; margin-top: 22px; padding: 12px 22px; transform: rotate(-2deg);
+        background: var(--x-wood); color: #e5c48f; border-radius: 4px; border: 1px solid #000;
+        font: 400 18px/1.2 var(--x-carved); letter-spacing: 0.08em; text-transform: uppercase;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(0, 0, 0, 0.5);
+        text-shadow: -1px -1px 0 #000;
+      }
+
+      /* pix */
+      .x-pix { max-width: 860px; margin: 0 auto; padding: 26px 18px; border-radius: var(--r-m); background: linear-gradient(180deg, rgba(36, 22, 13, 0.95), rgba(14, 9, 6, 0.98)); border: 1px solid rgba(240, 166, 64, 0.25); box-shadow: 0 0 40px rgba(240, 166, 64, 0.08), 0 20px 50px rgba(0, 0, 0, 0.6); }
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      .x-chip { min-height: var(--tap); padding: 8px 16px; border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.4); border: 1.5px solid rgba(236, 226, 204, 0.35); color: var(--x-bone); font: 400 17px/1 var(--x-carved); letter-spacing: 0.05em; cursor: pointer; }
+      .x-chip[aria-pressed="true"] { background: var(--x-blood); border-color: #e0453f; color: #fff; box-shadow: 0 0 16px rgba(201, 40, 44, 0.5); }
+      .x-custom { display: none; margin: 16px auto 0; max-width: 320px; text-align: center; }
+      .x-custom.is-on { display: block; }
+      .x-custom label { display: block; font-size: 15px; color: var(--x-bone-2); margin-bottom: 6px; }
+      .x-custom__field { display: flex; align-items: center; gap: 8px; justify-content: center; }
+      .x-custom__field span { font: 400 22px/1 var(--x-carved); color: var(--x-amber); }
+      .x-custom input { width: 160px; min-height: 48px; font: 400 22px/1 var(--x-mono); padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--x-amber); background: #0b0806; color: var(--x-bone); }
+      .x-err { color: #ff7b72; font-size: 15px; margin-top: 8px; min-height: 1.2em; }
+      .x-pay { display: grid; gap: 22px; margin-top: 22px; align-items: center; }
+      @media (min-width: 720px) { .x-pay { grid-template-columns: 250px 1fr; } }
+      .x-qr { background: #fff; padding: 12px; border-radius: 10px; width: 230px; max-width: 100%; margin: 0 auto; box-shadow: 0 0 0 4px rgba(240, 166, 64, 0.3); }
+      .x-qr [hidden] { display: none !important; }
+      .x-qr img, .x-qr svg { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+      .x-qr__note { text-align: center; font-size: 14px; color: var(--x-bone-2); margin-top: 8px; }
+      .x-codebox { font: 400 13px/1.45 var(--x-mono); color: var(--x-bone); background: #070504; border: 1px dashed rgba(240, 166, 64, 0.45); border-radius: 10px; padding: 12px; word-break: break-all; max-height: 130px; overflow: auto; }
+      .x-pay__label { font: 400 12px/1.3 var(--x-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--x-amber); margin: 0 0 6px; }
+      .x-pay .x-btn--blood { width: 100%; margin-top: 12px; }
+      .x-key { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(236, 226, 204, 0.12); }
+      .x-key code { font: 400 14px/1.4 var(--x-mono); word-break: break-all; flex: 1 1 220px; }
+      .x-key p { flex-basis: 100%; font-size: 15px; color: var(--x-bone-2); }
+
+      /* final */
+      .x-final { text-align: center; padding: 54px 18px 46px; border-radius: var(--r-l); position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, rgba(201, 40, 44, 0.25), transparent 60%), var(--x-wood); box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8); }
+      .x-final .x-eye { width: 120px; margin: 0 auto 14px; filter: drop-shadow(0 0 16px rgba(201, 40, 44, 0.5)); }
+
+      /* footer */
+      .x-foot { text-align: center; padding: 40px 0 20px; color: var(--x-bone-2); font-size: 15px; }
+      .x-foot p + p { margin-top: 6px; }
+      .x-foot .x-warn { display: inline-block; margin-top: 14px; padding: 6px 12px; border: 1px solid rgba(201, 40, 44, 0.5); border-radius: var(--r-pill); color: #f0b8b0; font-size: 13px; }
+
+      /* sound + mobile bar */
+      .x-sound { position: fixed; left: 14px; bottom: 14px; z-index: 70; display: flex; align-items: center; gap: 6px; min-height: var(--tap); padding: 0 14px; border-radius: var(--r-pill); background: rgba(11, 8, 6, 0.88); color: var(--x-amber); border: 1px solid rgba(240, 166, 64, 0.5); font: 400 15px/1 var(--x-serif); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .x-sound svg { width: 20px; height: 20px; }
+      .x-sound .x-off { display: none; }
+      .x-sound[aria-pressed="false"] .x-on { display: none; }
+      .x-sound[aria-pressed="false"] .x-off { display: inline; }
+      .x-mbar { display: none; }
+      @media (max-width: 719px) {
+        .x-bar__dl { display: none; }
+        .x-logo b { font-size: 19px; }
+        .x-mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 65; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(11, 8, 6, 0.94); border-top: 1px solid rgba(201, 40, 44, 0.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .x-mbar .x-btn--blood { flex: 1 1 auto; font-size: 19px; }
+        .x-mbar .x-btn--ghost { flex: 0 0 auto; font-size: 13px; padding: 8px 10px; }
+        .x-body { padding-bottom: 84px; }
+        .x-sound { bottom: calc(84px + env(safe-area-inset-bottom)); }
+        .x-hero__copy { padding-inline: 14px; }
+        .x-note h2 { padding-right: 0; margin-top: 46px; }
+      }
+
+      /* lightbox */
+      .x-lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 92vh; color: var(--x-bone); }
+      .x-lb::backdrop { background: rgba(5, 3, 2, 0.92); }
+      .x-lb img { max-width: 96vw; max-height: 80vh; border: 8px solid #e8dfc8; border-radius: 2px; margin: 0 auto; }
+      .x-lb p { text-align: center; font: 20px/1.3 var(--x-hand); margin-top: 10px; color: var(--x-bone); }
+      .x-lb__close { position: fixed; top: 12px; right: 12px; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-amber); background: #0b0806; color: var(--x-amber); font-size: 24px; cursor: pointer; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-grain, .x-btn--blood, .x-eye__lid { animation: none; }
+        .x-eye__look { transition: none; }
+      }
+    </style>
+  </head>
+  <body class="x-body">
+    <div class="x-grain" aria-hidden="true"></div>
+    <div class="x-vignette" aria-hidden="true"></div>
+
+    <header class="x-bar">
+      <a class="x-logo" href="#top" aria-label="NÃO SE MEXA! — início">
+        <svg class="x-eye x-eye--slow" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="eye1"><path d="M4 30Q60-14 116 30Q60 74 4 30Z" /></clipPath></defs><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="#d8ccb0" /><g clip-path="url(#eye1)"><g class="x-eye__look"><circle cx="60" cy="30" r="17" fill="#7a1010" /><circle cx="60" cy="30" r="7" fill="#050302" /><circle cx="55" cy="25" r="3" fill="#fff" opacity=".7" /></g><rect class="x-eye__lid" x="0" y="-4" width="120" height="68" fill="#1a0f08" /></g><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="none" stroke="#000" stroke-width="3" /></svg>
+        <b>NÃO SE MEXA!</b>
+      </a>
+      <div class="x-bar__actions">
+        <a class="x-btn x-btn--ghost x-btn--sm" href="#apoie">Apoiar</a>
+        <a class="x-btn x-btn--blood x-btn--sm x-bar__dl" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis</a>
+      </div>
+    </header>
+
+    <div class="page" id="top">
+      <main class="main">
+        <section class="x-hero" aria-label="NÃO SE MEXA!">
+          <img class="x-hero__img" src="9-apagao-olho-fechando.jpg" alt="O olho da criatura se fechando no apagão" />
+          <svg class="x-eye x-hero__eye" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="eye2"><path d="M4 30Q60-14 116 30Q60 74 4 30Z" /></clipPath></defs><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="#d8ccb0" /><g clip-path="url(#eye2)"><path d="M10 30Q30 22 44 28M76 26Q96 20 112 30M20 38Q36 36 46 34" stroke="#a3262a" stroke-width="1" fill="none" opacity=".7" /><g class="x-eye__look"><circle cx="60" cy="30" r="17" fill="#7a1010" /><circle cx="60" cy="30" r="7" fill="#050302" /><circle cx="55" cy="25" r="3" fill="#fff" opacity=".7" /></g><rect class="x-eye__lid" x="0" y="-4" width="120" height="68" fill="#1a0f08" /></g><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="none" stroke="#000" stroke-width="3" /></svg>
+          <div class="x-hero__copy">
+            <p class="x-tag">BETA · v1.2.0 · GRÁTIS</p>
+            <h1 class="x-title">NÃO SE MEXA!</h1>
+            <p class="x-tagline">Ela enxerga quem se mexe. <em>Fique parado.</em> Pegue a chave. Fuja da casa.</p>
+            <div class="x-cta">
+              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+              <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="beta" aria-label="Aviso da versão beta">
+          <div class="x-paper x-note">
+            <span class="x-nail" aria-hidden="true"></span>
+            <p class="x-stamp">VERSÃO<br />BETA</p>
+            <h2>Este jogo está na versão beta. Leia, por favor.</h2>
+            <p>NÃO SE MEXA! já tem ideias de atualizações sendo produzidas e configuradas.</p>
+            <p>Por estar em beta, podem acontecer alguns bugs e alguns lags, mas isso vai melhorar quando a primeira versão for lançada.</p>
+            <p>O jogo está com a sua ideia bruta pronta e já é jogável, mas a ideia é que ele seja muito mais do que o que é apresentado aqui: um jogo mais bonito no geral, com mais coisas para fazer e jogar, e talvez até uma história.</p>
+            <p>Então, enquanto você joga a beta, aproveite a forma crua dele, mas saiba que na primeira versão ele será muito melhor e talvez até mais divertido.</p>
+            <p class="x-sign-off">— Gabriel</p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="trailer">
+          <div class="x-head">
+            <p class="x-kicker">Trailer</p>
+            <h2 class="x-h2">Ela já está olhando</h2>
+          </div>
+          <div class="x-frame x-vid">
+            <video class="x-169" src="trailer.mp4" controls playsinline preload="none" aria-label="Trailer de NÃO SE MEXA!"></video>
+            <button class="x-poster" type="button" aria-label="Assistir ao trailer"><img src="trailer-poster.jpg" alt="" /><span></span></button>
+          </div>
+          <div class="x-cta">
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+          </div>
+        </section>
+
+        <section class="x-sec" id="como-jogar">
+          <div class="x-head">
+            <p class="x-kicker">Regras da casa</p>
+            <h2 class="x-h2">Como jogar</h2>
+          </div>
+          <div class="x-play">
+            <div>
+              <div class="x-rules">
+                <article class="x-rule">
+                  <p class="x-rule__num" aria-hidden="true">1</p>
+                  <div>
+                    <h3>Fique parado</h3>
+                    <p>Quando <strong>ELA</strong> olhar, não se mexa. O olho dela enche a barra de quem se move.</p>
+                  </div>
+                </article>
+                <article class="x-rule">
+                  <p class="x-rule__num" aria-hidden="true">2</p>
+                  <div>
+                    <h3>Pegue a chave</h3>
+                    <p>Uma chave por vez. Ao colocar a chave, a casa apaga, o olho dela se fecha e uma nova fase começa.</p>
+                  </div>
+                </article>
+                <article class="x-rule">
+                  <p class="x-rule__num" aria-hidden="true">3</p>
+                  <div>
+                    <h3>Fuja da casa</h3>
+                    <p>Encontre a saída antes que ela encontre você.</p>
+                  </div>
+                </article>
+              </div>
+              <div class="x-slips">
+                <p class="x-paper x-slip"><span class="x-nail" aria-hidden="true"></span>Até 3 jogadores: solo, LAN ou online.</p>
+                <p class="x-paper x-slip"><span class="x-nail" aria-hidden="true"></span>Ela é atraída pelo movimento e pelo som, não pela luz.</p>
+                <p class="x-paper x-slip"><span class="x-nail" aria-hidden="true"></span>Se ela chegar perto e você ficar imóvel, ela fareja… e vai embora.</p>
+              </div>
+            </div>
+            <figure class="x-vid-side" style="margin: 0">
+              <div class="x-frame">
+                <video class="x-916" src="como-jogar.mp4" controls playsinline preload="none" aria-label="Vídeo: como jogar"></video>
+              </div>
+              <figcaption>Como jogar, em menos de um minuto</figcaption>
+            </figure>
+          </div>
+          <div class="x-cta">
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+          </div>
+        </section>
+
+        <section class="x-sec" id="historia">
+          <div class="x-head">
+            <p class="x-kicker">A casa guarda segredos</p>
+            <h2 class="x-h2">A história por trás</h2>
+          </div>
+          <div class="x-story">
+            <div class="x-story__text">
+              <p>Uma família que se amava <span class="x-drop">demais</span>.</p>
+              <p>Uma mãe que achou que o amor nunca era o suficiente.</p>
+              <p>Anos depois, exploradores entram na casa abandonada… e acordam como bonecos de madeira.</p>
+            </div>
+            <div class="x-story__photos">
+              <figure class="x-photo">
+                <button type="button" data-zoom aria-label="Ampliar: o boneco na cadeira de balanço"><img src="6-oficina-boneco-cadeira.jpg" alt="Um boneco de madeira numa cadeira de balanço, na oficina" loading="lazy" /></button>
+                <figcaption>A cadeira de balanço</figcaption>
+              </figure>
+              <figure class="x-photo">
+                <button type="button" data-zoom aria-label="Ampliar: o bilhete da oficina"><img src="8-bilhete-leitor.jpg" alt="Um bilhete deixado na Oficina da Mamãe" loading="lazy" /></button>
+                <figcaption>O bilhete</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p class="x-caption">Na Oficina da Mamãe, um bilhete espera por você.</p>
+        </section>
+
+        <section class="x-sec" id="prints">
+          <div class="x-head">
+            <p class="x-kicker">Toque para ampliar</p>
+            <h2 class="x-h2">Prints do jogo</h2>
+          </div>
+          <div class="x-board">
+            <div class="x-gallery">
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: Fase 1 — Ela enxerga"><img src="4-inicio-fase1.jpg" alt="Início da fase 1, a criatura observando" loading="lazy" /></button><figcaption>Fase 1 — Ela enxerga</figcaption></figure>
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: A oficina"><img src="5-oficina.jpg" alt="A oficina da casa" loading="lazy" /></button><figcaption>A oficina</figcaption></figure>
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: O apagão"><img src="9-apagao-olho-fechando.jpg" alt="O apagão, com o olho dela se fechando" loading="lazy" /></button><figcaption>O apagão</figcaption></figure>
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: Fase 2"><img src="10-apagao-cartao-fase2.jpg" alt="Cartão de início da fase 2 após o apagão" loading="lazy" /></button><figcaption>Fase 2</figcaption></figure>
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: A caça à chave"><img src="11-fase2-hud.jpg" alt="A interface da fase 2 durante a caça à chave" loading="lazy" /></button><figcaption>A caça à chave</figcaption></figure>
+              <figure class="x-photo"><button type="button" data-zoom aria-label="Ampliar: A fuga"><img src="12-fuga-cena.jpg" alt="A cena da fuga da casa" loading="lazy" /></button><figcaption>A fuga</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="como-foi-feito">
+          <div class="x-head">
+            <p class="x-kicker">Bastidores</p>
+            <h2 class="x-h2">Como foi feito — EVA ENGINE</h2>
+          </div>
+          <div class="x-prose">
+            <p>NÃO SE MEXA! foi criado por Gabriel na <span class="x-glow">EVA ENGINE</span>, a engine que ele mesmo desenvolveu, com auxílio de inteligência artificial — incluindo a <span class="x-glow">EVA (Entidade Virtual Adaptativa)</span>, assistente de IA criada por Gabriel desde a faculdade, que ajudou na programação e nos modelos.</p>
+          </div>
+          <div class="x-vids">
+            <figure>
+              <div class="x-frame x-vid"><video class="x-916" src="criatura-na-eva-engine.mp4" controls playsinline preload="none" aria-label="Vídeo: a criatura na EVA ENGINE"></video><button class="x-poster" type="button" aria-label="Assistir: a criatura"><img src="criatura-na-eva-engine.jpg" alt="" loading="lazy" /><span></span></button></div>
+              <figcaption>A criatura</figcaption>
+            </figure>
+            <figure>
+              <div class="x-frame x-vid"><video class="x-916" src="bonecos-na-eva-engine.mp4" controls playsinline preload="none" aria-label="Vídeo: os bonecos na EVA ENGINE"></video><button class="x-poster" type="button" aria-label="Assistir: os bonecos"><img src="bonecos-na-eva-engine.jpg" alt="" loading="lazy" /><span></span></button></div>
+              <figcaption>Os bonecos</figcaption>
+            </figure>
+            <figure>
+              <div class="x-frame x-vid"><video class="x-916" src="animacoes-na-eva-engine.mp4" controls playsinline preload="none" aria-label="Vídeo: as animações na EVA ENGINE"></video><button class="x-poster" type="button" aria-label="Assistir: as animações"><img src="animacoes-na-eva-engine.jpg" alt="" loading="lazy" /><span></span></button></div>
+              <figcaption>As animações</figcaption>
+            </figure>
+          </div>
+          <div class="x-eva-shot">
+            <figure class="x-photo">
+              <button type="button" data-zoom aria-label="Ampliar: a aba Arquivos dentro do jogo"><img src="3-arquivos-eva-engine.jpg" alt="A aba Arquivos dentro do jogo" loading="lazy" /></button>
+              <figcaption>A aba Arquivos dentro do jogo</figcaption>
+            </figure>
+          </div>
+          <div class="x-cta">
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+          </div>
+        </section>
+
+        <section class="x-sec" id="arquivos">
+          <div class="x-head">
+            <p class="x-kicker">O que você leva</p>
+            <h2 class="x-h2">Arquivos do jogo</h2>
+          </div>
+          <div class="x-files">
+            <article class="x-file x-file--main">
+              <p class="x-file__label">Windows 10/11</p>
+              <h3>Instalador Windows</h3>
+              <p>Solo e LAN, com servidor embutido.</p>
+              <a class="x-btn x-btn--blood x-btn--sm" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar para Windows</a>
+            </article>
+            <article class="x-file">
+              <p class="x-file__label">Sem instalar</p>
+              <h3>Versão navegador</h3>
+              <p>O servidor pode levar até 1 minuto para acordar.</p>
+              <a class="x-btn x-btn--ghost x-btn--sm" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador</a>
+            </article>
+            <article class="x-file">
+              <p class="x-file__label">Versão</p>
+              <h3>1.2.0 beta</h3>
+              <p>A ideia bruta, pronta e jogável.</p>
+            </article>
+            <article class="x-file">
+              <p class="x-file__label">Jogadores</p>
+              <h3>Até 3</h3>
+              <p>Solo, LAN ou online.</p>
+            </article>
+            <article class="x-file">
+              <p class="x-file__label">Preço</p>
+              <h3>Gratuito na beta</h3>
+              <p>A versão 1.0 será paga.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="steam">
+          <div class="x-head">
+            <p class="x-kicker">Roadmap</p>
+            <h2 class="x-h2">Rumo à Steam</h2>
+          </div>
+          <div class="x-road">
+            <div class="x-paper x-check">
+              <span class="x-nail" aria-hidden="true"></span>
+              <h3>Lista do Gabriel</h3>
+              <ul>
+                <li class="is-done"><span aria-label="Feito">✓</span><span>Beta gratuita <em>(agora)</em></span></li>
+                <li><span aria-label="A fazer">☐</span><span>Versão 1.0 com muito mais conteúdo</span></li>
+                <li><span aria-label="A fazer">☐</span><span>Visual mais bonito e mais coisas para fazer</span></li>
+                <li><span aria-label="A fazer">☐</span><span>Talvez uma história completa</span></li>
+                <li><span aria-label="A fazer">☐</span><span>Lançamento na Steam</span></li>
+              </ul>
+            </div>
+            <div class="x-prose">
+              <p>A ideia inicial era lançar direto na Steam, mas ainda não sobrou dinheiro suficiente para virar desenvolvedor na Steam. Logo ele estará lá.</p>
+              <p>Quando a primeira versão for lançada, NÃO SE MEXA! será um jogo pago, com um valor bem bacana. Por enquanto, a beta está gratuita aqui para você aproveitar e conhecer mais.</p>
+              <p class="x-sign">Esta página é temporária.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="apoie">
+          <div class="x-head">
+            <p class="x-kicker">Pix</p>
+            <h2 class="x-h2">Apoie o jogo</h2>
+            <p class="x-lead">Curtiu? Apoie NÃO SE MEXA! e os próximos jogos. Qualquer valor a partir de R$ 2 ajuda muito.</p>
+          </div>
+          <div class="x-pix">
+            <div class="x-chips" role="group" aria-label="Escolha um valor">
+              <button class="x-chip" type="button" data-v="livre" aria-pressed="true">Valor livre</button>
+              <button class="x-chip" type="button" data-v="2" aria-pressed="false">R$ 2</button>
+              <button class="x-chip" type="button" data-v="5" aria-pressed="false">R$ 5</button>
+              <button class="x-chip" type="button" data-v="10" aria-pressed="false">R$ 10</button>
+              <button class="x-chip" type="button" data-v="20" aria-pressed="false">R$ 20</button>
+              <button class="x-chip" type="button" data-v="outro" aria-pressed="false">Outro valor</button>
+            </div>
+            <div class="x-custom" id="x-custom">
+              <label for="x-amount">Digite o valor (mínimo R$ 2)</label>
+              <div class="x-custom__field"><span>R$</span><input id="x-amount" type="number" inputmode="decimal" min="2" step="0.01" placeholder="15,00" /></div>
+              <p class="x-err" id="x-err" role="alert"></p>
+            </div>
+            <div class="x-pay">
+              <div>
+                <div class="x-qr" id="x-qr">
+                  <img data-qr="livre" src="pix-livre.png" alt="QR Code Pix de valor livre" />
+                  <img data-qr="2" src="pix-2.png" alt="QR Code Pix de R$ 2" hidden />
+                  <img data-qr="5" src="pix-5.png" alt="QR Code Pix de R$ 5" hidden />
+                  <img data-qr="10" src="pix-10.png" alt="QR Code Pix de R$ 10" hidden />
+                  <img data-qr="20" src="pix-20.png" alt="QR Code Pix de R$ 20" hidden />
+                  <div data-qr="outro" id="x-qr-custom" hidden></div>
+                </div>
+                <p class="x-qr__note" id="x-qr-note">Valor livre: digite qualquer valor no app do seu banco (mínimo sugerido R$ 2).</p>
+              </div>
+              <div>
+                <p class="x-pay__label">Pix copia e cola</p>
+                <div class="x-codebox" id="x-code"></div>
+                <button class="x-btn x-btn--blood x-btn--big" type="button" id="x-copy-code">Copiar código Pix</button>
+              </div>
+            </div>
+            <div class="x-key">
+              <p class="x-pay__label" style="flex-basis: 100%; margin: 0">Chave aleatória</p>
+              <code id="x-key">5913211d-44c4-49c3-a506-ed395ab5ee3c</code>
+              <button class="x-btn x-btn--ghost x-btn--sm" type="button" id="x-copy-key">Copiar chave</button>
+              <p>Recebedor: Gabriel</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="baixar">
+          <div class="x-final">
+            <svg class="x-eye" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="eye3"><path d="M4 30Q60-14 116 30Q60 74 4 30Z" /></clipPath></defs><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="#d8ccb0" /><g clip-path="url(#eye3)"><g class="x-eye__look"><circle cx="60" cy="30" r="17" fill="#7a1010" /><circle cx="60" cy="30" r="7" fill="#050302" /><circle cx="55" cy="25" r="3" fill="#fff" opacity=".7" /></g><rect class="x-eye__lid" x="0" y="-4" width="120" height="68" fill="#1a0f08" /></g><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="none" stroke="#000" stroke-width="3" /></svg>
+            <h2 class="x-h2">A casa está esperando</h2>
+            <p class="x-lead">Fique parado. Pegue a chave. Fuja da casa.</p>
+            <div class="x-cta">
+              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+              <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+              <a class="x-btn x-btn--ghost x-btn--big" href="#apoie">Apoiar com Pix<small>a partir de R$ 2</small></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <p>NÃO SE MEXA! © 2026 Gabriel (Bandock). Feito na EVA ENGINE.</p>
+        <p>Página temporária — em breve na Steam.</p>
+        <p class="x-warn">Contém terror psicológico, sustos e temas sombrios.</p>
+      </footer>
+    </div>
+
+    <nav class="x-mbar" aria-label="Baixar">
+      <a class="x-btn x-btn--blood" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis</a>
+      <a class="x-btn x-btn--ghost" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no<br />navegador</a>
+    </nav>
+
+    <button class="x-sound" id="x-sound" type="button" aria-pressed="false" aria-label="Ligar ou desligar a música">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" /><path class="x-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="x-off" d="M16 9l6 6M22 9l-6 6" /></svg>
+      <span>♪ Som</span>
+    </button>
+    <audio id="x-music" src="trilha.mp3" loop preload="auto"></audio>
+
+    <dialog class="x-lb" id="x-lb" aria-label="Imagem ampliada">
+      <button class="x-lb__close" type="button" aria-label="Fechar">×</button>
+      <p id="x-lb-cap"></p>
+    </dialog>
+
+    <script src="base.js"></script>
+    <script>
+      /*QR-START*/
+      // Minimal QR encoder: byte mode, error correction M, versions 1-10.
+      var xQR = (function () {
+        var EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+        var BLK = [0, [1, 16], [1, 28], [1, 44], [2, 32], [2, 43], [4, 27], [4, 31], [2, 38, 2, 39], [3, 36, 2, 37], [4, 43, 1, 44]];
+        var ALIGN = [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+        function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+        function divisor(d) { var r = []; for (var i = 0; i < d - 1; i++) r.push(0); r.push(1); var root = 1; for (i = 0; i < d; i++) { for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+        function remainder(data, div) { var r = div.map(function () { return 0; }); data.forEach(function (b) { var f = b ^ r.shift(); r.push(0); for (var i = 0; i < r.length; i++) r[i] ^= mul(div[i], f); }); return r; }
+        function capacity(v) { var b = BLK[v]; return b[0] * b[1] + (b[2] ? b[2] * b[3] : 0); }
+        function encode(text, forceMask) {
+          var bytes = []; var s = unescape(encodeURIComponent(text)); for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+          var v = 1; while (v <= 10 && 4 + (v < 10 ? 8 : 16) + bytes.length * 8 > capacity(v) * 8) v++;
+          if (v > 10) return null;
+          var bits = []; function put(val, n) { for (var k = n - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
+          put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
+          var cap = capacity(v) * 8; put(0, Math.min(4, cap - bits.length)); while (bits.length % 8) bits.push(0);
+          for (var p = 0xec; bits.length < cap; p ^= 0xec ^ 0x11) put(p, 8);
+          var data = []; for (i = 0; i < bits.length; i += 8) { var by = 0; for (var k = 0; k < 8; k++) by = (by << 1) | bits[i + k]; data.push(by); }
+          var b = BLK[v], blocks = [], ecs = [], div = divisor(EC[v]), off = 0, groups = [[b[0], b[1]]]; if (b[2]) groups.push([b[2], b[3]]);
+          groups.forEach(function (g) { for (var n = 0; n < g[0]; n++) { var blk = data.slice(off, off + g[1]); off += g[1]; blocks.push(blk); ecs.push(remainder(blk, div)); } });
+          var all = [], maxLen = Math.max.apply(null, blocks.map(function (x) { return x.length; }));
+          for (i = 0; i < maxLen; i++) blocks.forEach(function (x) { if (i < x.length) all.push(x[i]); });
+          for (i = 0; i < EC[v]; i++) ecs.forEach(function (x) { all.push(x[i]); });
+          var size = v * 4 + 17, m = [], fn = [];
+          for (i = 0; i < size; i++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+          function set(x, y, d) { m[y][x] = d; fn[y][x] = true; }
+          for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+          [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = c[0] + dx, yy = c[1] + dy, dist = Math.max(Math.abs(dx), Math.abs(dy)); if (xx >= 0 && xx < size && yy >= 0 && yy < size) set(xx, yy, dist !== 2 && dist !== 4); } });
+          var al = ALIGN[v], na = al.length;
+          for (i = 0; i < na; i++) for (var j = 0; j < na; j++) { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(al[i] + dx, al[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+          function format(mask) {
+            var d = (0 << 3) | mask, r = d; for (var q = 0; q < 10; q++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+            var f = ((d << 10) | r) ^ 0x5412; function bit(n) { return ((f >>> n) & 1) !== 0; }
+            for (q = 0; q <= 5; q++) set(8, q, bit(q)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+            for (q = 9; q < 15; q++) set(14 - q, 8, bit(q));
+            for (q = 0; q < 8; q++) set(size - 1 - q, 8, bit(q)); for (q = 8; q < 15; q++) set(8, size - 15 + q, bit(q));
+            set(8, size - 8, true);
+          }
+          format(0);
+          if (v >= 7) { var r = v; for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1f25); var vb = (v << 12) | r; for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) !== 0, a = size - 11 + (i % 3), c = Math.floor(i / 3); set(a, c, bt); set(c, a, bt); } }
+          var idx = 0;
+          for (var right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) { var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert; if (!fn[y][x] && idx < all.length * 8) { m[y][x] = ((all[idx >>> 3] >>> (7 - (idx & 7))) & 1) !== 0; idx++; } } }
+          var MASKS = [
+            function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; }, function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+            function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return ((x * y) % 2) + ((x * y) % 3) === 0; },
+            function (x, y) { return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0; }, function (x, y) { return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0; }
+          ];
+          function applyMask(k) { for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) if (!fn[yy][xx] && MASKS[k](xx, yy)) m[yy][xx] = !m[yy][xx]; }
+          function penalty() {
+            var pen = 0, dark = 0, yy, xx, run, prev;
+            for (yy = 0; yy < size; yy++) { run = 0; prev = null; for (xx = 0; xx < size; xx++) { if (m[yy][xx] === prev) run++; else { if (run >= 5) pen += run - 2; run = 1; prev = m[yy][xx]; } if (m[yy][xx]) dark++; } if (run >= 5) pen += run - 2; }
+            for (xx = 0; xx < size; xx++) { run = 0; prev = null; for (yy = 0; yy < size; yy++) { if (m[yy][xx] === prev) run++; else { if (run >= 5) pen += run - 2; run = 1; prev = m[yy][xx]; } } if (run >= 5) pen += run - 2; }
+            for (yy = 0; yy < size - 1; yy++) for (xx = 0; xx < size - 1; xx++) { var cc = m[yy][xx]; if (cc === m[yy][xx + 1] && cc === m[yy + 1][xx] && cc === m[yy + 1][xx + 1]) pen += 3; }
+            return pen + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+          }
+          var best = forceMask;
+          if (best === undefined) { var bestPen = Infinity; for (k = 0; k < 8; k++) { applyMask(k); format(k); var pn = penalty(); if (pn < bestPen) { bestPen = pn; best = k; } applyMask(k); } }
+          applyMask(best); format(best);
+          return { version: v, mask: best, modules: m };
+        }
+        function svg(text) {
+          var q = encode(text); if (!q) return "";
+          var n = q.modules.length, d = "";
+          for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.modules[y][x]) d += "M" + (x + 4) + " " + (y + 4) + "h1v1h-1z";
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 8) + " " + (n + 8) + '" shape-rendering="crispEdges" role="img" aria-label="QR Code Pix"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+        }
+        return { encode: encode, svg: svg };
+      })();
+      /*QR-END*/
+      /*PIX-START*/
+      function xCrc16(str) {
+        var crc = 0xffff;
+        for (var i = 0; i < str.length; i++) {
+          crc ^= str.charCodeAt(i) << 8;
+          for (var j = 0; j < 8; j++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+      function xPixPayload(amount) {
+        var a = Number(amount).toFixed(2);
+        var p = "000201" + "26580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c" + "52040000" + "5303986" + "54" + String(a.length).padStart(2, "0") + a + "5802BR" + "5907GABRIEL" + "6013FLORIANOPOLIS" + "62130509NAOSEMEXA" + "6304";
+        return p + xCrc16(p);
+      }
+      /*PIX-END*/
+    </script>
+    <script>
+      (function () {
+        var doc = document;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* eyes follow the cursor */
+        var looks = [].slice.call(doc.querySelectorAll(".x-eye__look"));
+        if (!reduce) {
+          window.addEventListener("pointermove", function (e) {
+            looks.forEach(function (g) {
+              var r = g.ownerSVGElement.getBoundingClientRect();
+              if (!r.width) return;
+              var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+              var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 400);
+              g.style.transform = "translate(" + ((dx / d) * 14 * k).toFixed(1) + "px," + ((dy / d) * 6 * k).toFixed(1) + "px)";
+            });
+          }, { passive: true });
+        }
+
+        /* music */
+        var audio = doc.getElementById("x-music"), toggle = doc.getElementById("x-sound");
+        var TARGET = 0.35, muted = false, unlocked = false, playing = [], fadeTimer;
+        audio.volume = 0;
+        function fade(to, done) {
+          clearInterval(fadeTimer);
+          fadeTimer = setInterval(function () {
+            var v = audio.volume + (to > audio.volume ? 0.025 : -0.04);
+            if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = to; clearInterval(fadeTimer); if (done) done(); return; }
+            audio.volume = Math.max(0, Math.min(1, v));
+          }, 60);
+        }
+        function setUI() { toggle.setAttribute("aria-pressed", unlocked && !muted ? "true" : "false"); }
+        function resume() {
+          if (!unlocked || muted || playing.length) return;
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () {});
+          fade(TARGET);
+        }
+        function quiet() { fade(0, function () { audio.pause(); }); }
+        function unlock() { if (unlocked) return; unlocked = true; resume(); setUI(); }
+        function firstGesture(e) {
+          if (e.target.closest && e.target.closest("#x-sound")) return;
+          unlock();
+          doc.removeEventListener("pointerdown", firstGesture, true);
+          doc.removeEventListener("keydown", firstGesture, true);
+        }
+        doc.addEventListener("pointerdown", firstGesture, true);
+        doc.addEventListener("keydown", firstGesture, true);
+        toggle.addEventListener("click", function () {
+          if (!unlocked) { muted = false; unlock(); return; }
+          muted = !muted;
+          if (muted) quiet(); else resume();
+          setUI();
+        });
+        [].slice.call(doc.querySelectorAll("video")).forEach(function (v) {
+          v.addEventListener("play", function () {
+            [].slice.call(doc.querySelectorAll("video")).forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+            if (playing.indexOf(v) < 0) playing.push(v);
+            clearInterval(fadeTimer); audio.pause();
+          });
+          function stop() { playing = playing.filter(function (x) { return x !== v; }); resume(); }
+          v.addEventListener("pause", stop);
+          v.addEventListener("ended", stop);
+        });
+
+        /* lightbox */
+        [].slice.call(doc.querySelectorAll(".x-poster")).forEach(function (p) {
+          p.addEventListener("click", function () {
+            var v = p.parentNode.querySelector("video");
+            p.hidden = true;
+            var r = v.play(); if (r && r.catch) r.catch(function () {});
+          });
+        });
+        var lb = doc.getElementById("x-lb"), lbCap = doc.getElementById("x-lb-cap"), lbImg = null;
+        [].slice.call(doc.querySelectorAll("[data-zoom]")).forEach(function (b) {
+          b.addEventListener("click", function () {
+            var im = b.querySelector("img"), cap = b.parentNode.querySelector("figcaption");
+            if (!lbImg) { lbImg = im.cloneNode(false); lbImg.removeAttribute("loading"); lb.insertBefore(lbImg, lbCap); }
+            lbImg.src = im.currentSrc || im.src;
+            lbImg.alt = im.alt;
+            lbCap.textContent = cap ? cap.textContent : "";
+            if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+          });
+        });
+        function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
+        lb.querySelector(".x-lb__close").addEventListener("click", closeLb);
+        lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbImg) closeLb(); });
+
+        /* pix */
+        var CODES = {
+          livre: "00020126580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c5204000053039865802BR5907GABRIEL6013FLORIANOPOLIS62130509NAOSEMEXA6304E195",
+          2: "00020126580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c52040000530398654042.005802BR5907GABRIEL6013FLORIANOPOLIS62130509NAOSEMEXA6304228C",
+          5: "00020126580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c52040000530398654045.005802BR5907GABRIEL6013FLORIANOPOLIS62130509NAOSEMEXA63046875",
+          10: "00020126580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c520400005303986540510.005802BR5907GABRIEL6013FLORIANOPOLIS62130509NAOSEMEXA630411E1",
+          20: "00020126580014br.gov.bcb.pix01365913211d-44c4-49c3-a506-ed395ab5ee3c520400005303986540520.005802BR5907GABRIEL6013FLORIANOPOLIS62130509NAOSEMEXA6304CC11"
+        };
+        var chips = [].slice.call(doc.querySelectorAll(".x-chip")), qrs = [].slice.call(doc.querySelectorAll("[data-qr]"));
+        var codeBox = doc.getElementById("x-code"), note = doc.getElementById("x-qr-note"), custom = doc.getElementById("x-custom");
+        var amount = doc.getElementById("x-amount"), err = doc.getElementById("x-err"), qrCustom = doc.getElementById("x-qr-custom");
+        var copyCode = doc.getElementById("x-copy-code"), current = CODES.livre;
+        function showQr(v) { qrs.forEach(function (q) { q.hidden = q.getAttribute("data-qr") !== v; }); }
+        function setCode(c) { current = c; codeBox.textContent = c || "—"; copyCode.disabled = !c; copyCode.style.opacity = c ? "" : "0.5"; }
+        function money(n) { return "R$ " + n.toFixed(2).replace(".", ","); }
+        function select(v) {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-v") === v ? "true" : "false"); });
+          custom.classList.toggle("is-on", v === "outro");
+          if (v === "outro") { onAmount(); amount.focus(); return; }
+          showQr(v);
+          setCode(CODES[v]);
+          note.textContent = v === "livre" ? "Valor livre: digite qualquer valor no app do seu banco (mínimo sugerido R$ 2)." : "QR Code de " + money(Number(v)) + ".";
+        }
+        function onAmount() {
+          var raw = String(amount.value).replace(",", ".").trim(), n = Number(raw);
+          if (!raw) { err.textContent = ""; showQr("livre"); setCode(""); note.textContent = "Digite um valor. Para outro valor, use o código copia e cola ou o QR de valor livre."; return; }
+          if (!isFinite(n) || n < 2) { err.textContent = "valor mínimo R$ 2"; showQr("livre"); setCode(""); note.textContent = "Enquanto isso, o QR de valor livre funciona."; return; }
+          if (n > 99999.99) { err.textContent = "valor máximo R$ 99.999,99"; setCode(""); return; }
+          err.textContent = "";
+          var code = xPixPayload(Math.round(n * 100) / 100);
+          setCode(code);
+          var svg = xQR.svg(code);
+          if (svg) { qrCustom.innerHTML = svg; showQr("outro"); note.textContent = "QR Code de " + money(Math.round(n * 100) / 100) + "."; }
+          else { showQr("livre"); note.textContent = "Para outro valor, use o código copia e cola ou o QR de valor livre."; }
+        }
+        chips.forEach(function (c) { c.addEventListener("click", function () { select(c.getAttribute("data-v")); }); });
+        amount.addEventListener("input", onAmount);
+
+        function copy(text, btn) {
+          function ok() { var old = btn.getAttribute("data-label") || btn.textContent; btn.setAttribute("data-label", old); btn.textContent = "Copiado!"; setTimeout(function () { btn.textContent = old; }, 2000); }
+          function fallback() {
+            var ta = doc.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+            doc.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+            try { doc.execCommand("copy"); ok(); } catch (e) {}
+            doc.body.removeChild(ta);
+          }
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+        }
+        copyCode.addEventListener("click", function () { if (current) copy(current, copyCode); });
+        doc.getElementById("x-copy-key").addEventListener("click", function () { copy("5913211d-44c4-49c3-a506-ed395ab5ee3c", this); });
+        select("livre");
+      })();
+    </script>
+  </body>
+</html>
