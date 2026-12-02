@@ -46,7 +46,7 @@
   --mat-thin: light-dark(rgb(255 255 255 / 0.22), rgb(29 29 31 / 0.4));
   --mat-agent: light-dark(rgb(255 255 255 / 0.84), rgb(29 29 31 / 0.66));
   --mat-inverse: color-mix(in srgb, var(--fill-primary) 86%, transparent);  /* the nav: dark on light, light on dark */
-  --nsm-blur: blur(50px) saturate(1.6);
+  --nsm-blur: none;
   --nsm-shadow: 0 8px 40px #1d1d1f1f;
 
   --sans: "GT Standard", "GT Standard L", "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
