@@ -315,6 +315,31 @@
         .x-grain, .x-btn--blood, .x-eye__lid { animation: none; }
         .x-eye__look { transition: none; }
       }
+
+      /* v1.3: escolher plataforma ao baixar (PC ou celular) */
+      .x-dl { border: 1px solid rgba(240, 166, 64, .45); border-radius: 14px; padding: 0; width: min(560px, 94vw); max-height: 92vh; overflow: auto; background: #0d0806; color: var(--x-bone); box-shadow: 0 0 0 1px #000, 0 0 60px rgba(201, 40, 44, .35); }
+      .x-dl::backdrop { background: rgba(5, 3, 2, .9); }
+      .x-dl__in { padding: 22px 20px 18px; text-align: center; }
+      .x-dl__eye { width: 76px; margin: 0 auto 6px; display: block; }
+      .x-dl h2 { margin: 0 0 4px; font: 700 clamp(22px, 5.4vw, 30px)/1.2 Georgia, serif; letter-spacing: 2px; }
+      .x-dl__sub { margin: 0 0 14px; color: var(--x-bone-2, #cbbfa6); font-size: 15px; }
+      .x-dl__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .x-dl__opt { min-height: 96px; border: 1px solid rgba(236, 226, 204, .25); border-radius: 12px; background: #160d0a; color: var(--x-bone); cursor: pointer; font: 700 18px/1.2 Georgia, serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 8px; }
+      .x-dl__opt small { font: 400 13px/1.3 Georgia, serif; color: #bfb39b; }
+      .x-dl__opt svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .x-dl__opt.is-rec { border-color: var(--x-amber); box-shadow: 0 0 0 1px var(--x-amber), 0 0 22px rgba(240, 166, 64, .25); }
+      .x-dl__opt .x-dl__rec { display: none; font: 700 11px/1 Georgia, serif; letter-spacing: 2px; color: #1a0f08; background: var(--x-amber); padding: 4px 7px; border-radius: 99px; }
+      .x-dl__opt.is-rec .x-dl__rec { display: inline-block; }
+      .x-dl__pane { display: none; margin-top: 14px; text-align: left; border-top: 1px solid rgba(236, 226, 204, .15); padding-top: 14px; }
+      .x-dl__pane.is-on { display: block; }
+      .x-dl__tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+      .x-dl__tab { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid rgba(236, 226, 204, .25); background: #160d0a; color: var(--x-bone); font: 700 15px Georgia, serif; cursor: pointer; }
+      .x-dl__tab.is-on { border-color: var(--x-amber); color: var(--x-amber); }
+      .x-dl ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.5; font-size: 15px; }
+      .x-dl__go { display: flex; width: 100%; margin-top: 12px; }
+      .x-dl__close { position: absolute; top: 8px; right: 8px; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--x-amber); background: #0b0806; color: var(--x-amber); font-size: 22px; cursor: pointer; }
+      .x-dl__note { font-size: 13px; color: #a99d86; margin: 10px 0 0; }
+      @media (max-width: 420px) { .x-dl__opts { grid-template-columns: 1fr; } .x-dl__opt { min-height: 72px; } }
     </style>
   </head>
   <body class="x-body">
@@ -338,11 +363,11 @@
           <img class="x-hero__img" src="9-apagao-olho-fechando.jpg" alt="O olho da criatura se fechando no apagão" />
           <svg class="x-eye x-hero__eye" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="eye2"><path d="M4 30Q60-14 116 30Q60 74 4 30Z" /></clipPath></defs><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="#d8ccb0" /><g clip-path="url(#eye2)"><path d="M10 30Q30 22 44 28M76 26Q96 20 112 30M20 38Q36 36 46 34" stroke="#a3262a" stroke-width="1" fill="none" opacity=".7" /><g class="x-eye__look"><circle cx="60" cy="30" r="17" fill="#7a1010" /><circle cx="60" cy="30" r="7" fill="#050302" /><circle cx="55" cy="25" r="3" fill="#fff" opacity=".7" /></g><rect class="x-eye__lid" x="0" y="-4" width="120" height="68" fill="#1a0f08" /></g><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="none" stroke="#000" stroke-width="3" /></svg>
           <div class="x-hero__copy">
-            <p class="x-tag">BETA · v1.2.0 · GRÁTIS</p>
+            <p class="x-tag">BETA · v1.3.0 · GRÁTIS · PC E CELULAR</p>
             <h1 class="x-title">NÃO SE MEXA!</h1>
             <p class="x-tagline">Ela enxerga quem se mexe. <em>Fique parado.</em> Pegue a chave. Fuja da casa.</p>
             <div class="x-cta">
-              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Windows ou celular (Android / iPhone) · jogam juntos</small></a>
               <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
             </div>
           </div>
@@ -371,7 +396,7 @@
             <button class="x-poster" type="button" aria-label="Assistir ao trailer"><img src="trailer-poster.jpg" alt="" /><span></span></button>
           </div>
           <div class="x-cta">
-            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Windows ou celular (Android / iPhone) · jogam juntos</small></a>
             <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
           </div>
         </section>
@@ -420,7 +445,7 @@
             </figure>
           </div>
           <div class="x-cta">
-            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Windows ou celular (Android / iPhone) · jogam juntos</small></a>
             <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
           </div>
         </section>
@@ -496,7 +521,7 @@
             </figure>
           </div>
           <div class="x-cta">
-            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+            <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Windows ou celular (Android / iPhone) · jogam juntos</small></a>
             <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
           </div>
         </section>
@@ -610,7 +635,7 @@
             <h2 class="x-h2">A casa está esperando</h2>
             <p class="x-lead">Fique parado. Pegue a chave. Fuja da casa.</p>
             <div class="x-cta">
-              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Baixar para Windows · Instalador · Windows 10/11 · solo e LAN</small></a>
+              <a class="x-btn x-btn--blood x-btn--big" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar beta grátis<small>Windows ou celular (Android / iPhone) · jogam juntos</small></a>
               <a class="x-btn x-btn--ghost x-btn--big" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
               <a class="x-btn x-btn--ghost x-btn--big" href="#apoie">Apoiar com Pix<small>a partir de R$ 2</small></a>
             </div>
@@ -641,6 +666,68 @@
       <p id="x-lb-cap"></p>
     </dialog>
 
+
+    <!-- v1.3: baixar/instalar — PC (Windows) ou celular -->
+    <dialog class="x-dl" id="x-dl" aria-labelledby="x-dl-t">
+      <button class="x-dl__close" type="button" aria-label="Fechar">×</button>
+      <div class="x-dl__in">
+        <svg class="x-eye x-dl__eye" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="eyeDl"><path d="M4 30Q60-14 116 30Q60 74 4 30Z" /></clipPath></defs><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="#d8ccb0" /><g clip-path="url(#eyeDl)"><g class="x-eye__look"><circle cx="60" cy="30" r="17" fill="#7a1010" /><circle cx="60" cy="30" r="7" fill="#050302" /><circle cx="55" cy="25" r="3" fill="#fff" opacity=".7" /></g><rect class="x-eye__lid" x="0" y="-4" width="120" height="68" fill="#1a0f08" /></g><path d="M4 30Q60-14 116 30Q60 74 4 30Z" fill="none" stroke="#000" stroke-width="3" /></svg>
+        <h2 id="x-dl-t">Onde você vai jogar?</h2>
+        <p class="x-dl__sub">Grátis. PC e celular jogam juntos nas mesmas salas (até 3).</p>
+        <div class="x-dl__opts">
+          <button class="x-dl__opt" type="button" data-dl="pc"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>PC (Windows)<small>instalador · Windows 10/11</small><span class="x-dl__rec">RECOMENDADO</span></button>
+          <button class="x-dl__opt" type="button" data-dl="cel"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Celular<small>Android ou iPhone</small><span class="x-dl__rec">RECOMENDADO</span></button>
+        </div>
+        <div class="x-dl__pane" id="x-dl-pc">
+          <p><b>Windows 10/11.</b> Baixe e abra o instalador. Se o Windows mostrar “O Windows protegeu o computador”, clique em <b>Mais informações › Executar assim mesmo</b>.</p>
+          <a class="x-btn x-btn--blood x-btn--big x-dl__go" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Setup.exe">Baixar para Windows<small>NaoSeMexa-Setup.exe</small></a>
+        </div>
+        <div class="x-dl__pane" id="x-dl-cel">
+          <div class="x-dl__tabs"><button class="x-dl__tab" type="button" data-os="android">Android</button><button class="x-dl__tab" type="button" data-os="ios">iPhone</button></div>
+          <div class="x-dl__os" data-os="android">
+            <a class="x-btn x-btn--blood x-btn--big x-dl__go" href="https://github.com/Bandock-fagundess/nao-se-mexa/releases/latest/download/NaoSeMexa-Android.apk">Baixar app Android<small>NaoSeMexa-Android.apk</small></a>
+            <ol><li>Abra o arquivo baixado (aviso de download ou pasta <b>Downloads</b>).</li><li>Se o Android pedir, toque em <b>Configurações › Permitir desta fonte</b> e volte.</li><li>Toque em <b>Instalar</b>. O jogo abre deitado, em tela cheia.</li></ol>
+            <p class="x-dl__note">O app não está na Play Store: a tela de permissão é do próprio Android.</p>
+          </div>
+          <div class="x-dl__os" data-os="ios" hidden>
+            <p>No iPhone o jogo roda <b>no navegador</b> (a Apple não deixa instalar apps fora da App Store).</p>
+            <ol><li>Abra o jogo no <b>Safari</b> pelo botão abaixo.</li><li>Toque em <b>Compartilhar</b> (quadrado com seta) › <b>Adicionar à Tela de Início</b>.</li><li>Abra pelo ícone do olho: fica em tela cheia, como um app.</li></ol>
+            <a class="x-btn x-btn--blood x-btn--big x-dl__go" href="https://nao-se-mexa-krxo.onrender.com" target="_blank" rel="noopener">Jogar no navegador<small>o servidor pode levar até 1 minuto para acordar</small></a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      (function () {
+        var d = document, dlg = d.getElementById("x-dl");
+        if (!dlg || typeof dlg.showModal !== "function") return; // navegador sem <dialog>: os links continuam baixando o .exe direto
+        var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+        var mobile = ios || android || /Mobile/i.test(ua);
+        function pick(which) {
+          [].forEach.call(dlg.querySelectorAll(".x-dl__opt"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-dl") === which ? "true" : "false"); });
+          d.getElementById("x-dl-pc").classList.toggle("is-on", which === "pc");
+          d.getElementById("x-dl-cel").classList.toggle("is-on", which === "cel");
+        }
+        function os(which) {
+          [].forEach.call(dlg.querySelectorAll(".x-dl__tab"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-os") === which); });
+          [].forEach.call(dlg.querySelectorAll(".x-dl__os"), function (p) { p.hidden = p.getAttribute("data-os") !== which; });
+        }
+        [].forEach.call(dlg.querySelectorAll(".x-dl__opt"), function (b) {
+          b.classList.toggle("is-rec", (b.getAttribute("data-dl") === "cel") === mobile);
+          b.addEventListener("click", function () { pick(b.getAttribute("data-dl")); });
+        });
+        [].forEach.call(dlg.querySelectorAll(".x-dl__tab"), function (b) { b.addEventListener("click", function () { os(b.getAttribute("data-os")); }); });
+        function open(e) {
+          if (e) e.preventDefault();
+          pick(mobile ? "cel" : "pc"); os(ios ? "ios" : "android");
+          dlg.showModal();
+        }
+        dlg.querySelector(".x-dl__close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+        [].forEach.call(d.querySelectorAll('a[href$="NaoSeMexa-Setup.exe"]'), function (a) { if (!dlg.contains(a)) a.addEventListener("click", open); });
+        window.xOpenDownload = open;
+      })();
+    </script>
     <script src="base.js"></script>
     <script src="qrcode.min.js"></script>
     <script>
